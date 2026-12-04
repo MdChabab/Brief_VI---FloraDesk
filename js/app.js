@@ -3,12 +3,22 @@
 const message = document.getElementById("message");
 const plantsList = document.getElementById("plants-list");
 const resultsCount = document.getElementById("results-count");
-const speciesSelection = document.getElementById("species");
-const plantSearch = document.getElementById("plant-search");
+
 const refrencesCount = document.getElementById("refrences-count");
 const availableUnits = document.getElementById("availableUnits");
 const totalValue = document.getElementById("total-value");
-const sortSelection  = document.getElementById("sort")
+
+const plantSearch = document.getElementById("plant-search");
+const sortSelection  = document.getElementById("sort");
+const speciesSelection = document.getElementById("species");
+
+const openAddForm = document.getElementById("open-add-form");
+const closeAddForm = document.getElementById("close-add-form");
+const cancelAddForm = document.getElementById("cancel-add-form");
+
+const addPlantPanel = document.getElementById("add-plant-panel");
+const addPlantOverlay = document.getElementById("add-plant-overlay");
+const addPlantForm = document.getElementById("add-plant-form");
 
 let allPlants = [];
 
@@ -29,13 +39,14 @@ async function getPlants() {
 
         const obj = await data.json();
         allPlants = obj.plants;
-
-        displayplants(allPlants);
         
-        displayAvailableUnits(allPlants);
-        inventoryValue(allPlants);
+        displayAvailableUnits();
+        inventoryValue();
+        refrencesTot();
+
         getSpecies(allPlants);
-        refrencesTot(allPlants)
+
+        displayPlants(allPlants);
 
     } catch (error) {
         if (allPlants.length == 0) {
@@ -48,12 +59,12 @@ async function getPlants() {
 }
 
 // Getting total references
-function refrencesTot(allPlants) {
+function refrencesTot() {
     refrencesCount.textContent = allPlants.length;
 }
 
 // Getting available units
-function displayAvailableUnits(allPlants) {
+function displayAvailableUnits() {
     let totUnits = 0;
     allPlants.forEach((plant) => {
         totUnits += plant.quantity; 
@@ -63,20 +74,20 @@ function displayAvailableUnits(allPlants) {
 }
 
 // Getting total inventory value
-function inventoryValue(allPlants) {
+function inventoryValue() {
     let total = 0;
     allPlants.forEach(plant => {
         total += plant.price * plant.quantity;
     })
 
-    totalValue.innerText = `${total} £`;
+    totalValue.innerText = `£${total}`;
 }
 
 //Getting species for filtering
-function getSpecies(allPlants) {
+function getSpecies(plants) {
     let speciesChecker = [];
 
-    allPlants.forEach((plant) => {
+    plants.forEach((plant) => {
         if (!speciesChecker.includes(plant.category)) {
             speciesChecker.push(plant.category);
 
@@ -90,10 +101,10 @@ function getSpecies(allPlants) {
 }
 
 // displaying available plants as list items
-function displayplants(allPlants) {
+function displayPlants(plants) {
     plantsList.innerHTML = "";
 
-    allPlants.forEach((plant) => {
+    plants.forEach((plant) => {
         let element = document.createElement("li");
         element.innerHTML = `<article
                             class="flex h-full flex-col overflow-hidden rounded-2xl bg-[#141d18] border border-[#24332a] shadow-md shadow-black/40 transition duration-200 hover:-translate-y-1 hover:border-[#364d3f] hover:shadow-xl hover:shadow-black/60">
@@ -125,7 +136,7 @@ function displayplants(allPlants) {
                         </article>`;
 
         plantsList.append(element);
-        resultsCount.textContent = `${allPlants.length} Plant`;
+        resultsCount.textContent = `${plants.length}`;
     });
 }
 
@@ -192,16 +203,101 @@ function updatePlants() {
 
     plants = sortPlants(plants);
 
-    displayplants(plants);
+    displayPlants(plants);
 }
 
 plantSearch.addEventListener("input", updatePlants);
-
 speciesSelection.addEventListener("change", updatePlants);
-
 sortSelection.addEventListener("change", updatePlants);
 
+//----------------- addition -------------------------
+
+function openForm() {
+    addPlantPanel.classList.remove("translate-x-full");
+    addPlantOverlay.classList.remove("hidden");
+}
+
+function closeForm() {
+    addPlantPanel.classList.add("translate-x-full");
+    addPlantOverlay.classList.add("hidden");
+}
+
+openAddForm.addEventListener("click", openForm);
+closeAddForm.addEventListener("click", closeForm);
+cancelAddForm.addEventListener("click", closeForm);
+addPlantOverlay.addEventListener("click", closeForm);
 
 
+const nameRegex = /^[a-zA-Z\s'-]+$/;
+const scientificNameRegex = /^[a-zA-Z\s.-]+$/;
+const exposureRegex = /^[a-zA-Z\s-]+$/;
+const categoryRegex = /^[a-zA-Z\s-]+$/;
 
 
+addPlantForm.addEventListener("submit", (event) => {
+
+    event.preventDefault();
+
+// Get input values
+    let name = document.getElementById("plant-name").value.trim();
+    let scientificName = document.getElementById("scientific-name").value.trim();
+    let image = document.getElementById("plant-image").value.trim();
+    let exposition = document.getElementById("plant-exposition").value.trim();
+    let category = document.getElementById("plant-category").value.trim();
+    let price = Number(document.getElementById("plant-price").value);
+    let quantity = Number(document.getElementById("plant-quantity").value);
+
+// Validate inputs using Regex
+    if (!nameRegex.test(name)) {
+        alert("Please enter a valid plant name.");
+        return;
+    }
+
+    if (!scientificNameRegex.test(scientificName)) {
+        alert("Please enter a valid scientific name.");
+        return;
+    }
+
+    if (!exposureRegex.test(exposition)) {
+        alert("Please enter a valid exposure.");
+        return;
+    }
+
+    if (!categoryRegex.test(category)) {
+        alert("Please enter a valid category.");
+        return;
+    }
+
+// Validate numbers
+    if (price < 0 || !Number.isFinite(price)) {
+        alert("Please enter a valid price.");
+        return;
+    }
+
+    if (!Number.isInteger(quantity) || quantity < 0) {
+        alert("Please enter a valid quantity.");
+        return;
+    }
+
+// Create the new plant
+    let newPlant = {
+        name: name,
+        scientificName: scientificName,
+        image: image,
+        exposition: exposition,
+        category: category,
+        price: price,
+        quantity: quantity
+    };
+
+// Add plant to inventory
+    allPlants.unshift(newPlant);
+
+// Refresh inventory
+    addPlantForm.reset();
+    closeForm();
+
+    getSpecies(allPlants);
+    displayPlants(allPlants);
+
+});
