@@ -26,7 +26,7 @@ let allPlants = [];
 
 getPlants();
 
-// fetching data from plants.json
+// fetching data from {plants.json}
 async function getPlants() {
     try {
         const data = await fetch("./data/plants.json");
@@ -60,7 +60,7 @@ async function getPlants() {
 
 // Getting total references
 function refrencesTot() {
-    refrencesCount.textContent = allPlants.length;
+    refrencesCount.textContent = allPlants.length.toLocaleString();
 }
 
 // Getting available units
@@ -70,7 +70,7 @@ function displayAvailableUnits() {
         totUnits += plant.quantity; 
     });
 
-    availableUnits.textContent = totUnits;
+    availableUnits.textContent = totUnits.toLocaleString();
 }
 
 // Getting total inventory value
@@ -80,7 +80,7 @@ function inventoryValue() {
         total += plant.price * plant.quantity;
     })
 
-    totalValue.innerText = `£${total}`;
+    totalValue.innerText = `${total.toLocaleString()} DH`;
 }
 
 //Getting species for filtering
@@ -106,8 +106,10 @@ function displayPlants(plants) {
 
     plants.forEach((plant) => {
         let element = document.createElement("li");
-        element.innerHTML = `<article
+        element.innerHTML = `
+                        <article
                             class="flex h-full flex-col overflow-hidden rounded-2xl bg-[#141d18] border border-[#24332a] shadow-md shadow-black/40 transition duration-200 hover:-translate-y-1 hover:border-[#364d3f] hover:shadow-xl hover:shadow-black/60">
+                            
                             <img src="${plant.image}" alt="Example plant" loading="lazy"
                                 class="aspect-[4/3] w-full object-cover" />
 
@@ -116,23 +118,35 @@ function displayPlants(plants) {
                                     <h4 class="font-bold text-[#f1f6f3]">${plant.name}</h4>
 
                                     <span class="shrink-0 font-bold text-[#6ee7b7]">
-                                        £${plant.price}
+                                        ${plant.price} DH
                                     </span>
                                 </div>
 
-                                <p class="my-3 text-sm font-medium leading-relaxed text-[#9cb0a4]">
+                                <p class="my-3 text-sm font-medium text-[#9cb0a4]">
                                     Scientific Name: ${plant.scientificName} <br>
                                     Exposure: ${plant.exposition}
                                 </p>
 
                                 <div class="mt-auto flex flex-wrap justify-between gap-2 text-xs text-[#86efac]">
-                                    <span class="rounded-full px-3 font-medium">
+                                    <span class="rounded-full font-medium">
                                         ${plant.category}
                                     </span>
 
                                     <span class="font-medium">${plant.quantity} in stock</span>
                                 </div>
                             </div>
+
+                            <hr class="bg-white-200">
+
+                            <div class="my-2 flex justify-between items-center gap-2">
+                                <button class="hover:text-red-500 cursor-pointer rounded-lg w-[50%] h-[30px] ms-2 font-bold">
+                                    Delete
+                                </button>
+                                <button class="hover:text-cyan-500 cursor-pointer transition rounded-lg w-[50%] h-[30px] me-2 font-bold">
+                                    Edit
+                                </button>
+                            </div>
+
                         </article>`;
 
         plantsList.append(element);
@@ -227,7 +241,7 @@ closeAddForm.addEventListener("click", closeForm);
 cancelAddForm.addEventListener("click", closeForm);
 addPlantOverlay.addEventListener("click", closeForm);
 
-
+// RegEx
 const nameRegex = /^[a-zA-Z\s'-]+$/;
 const scientificNameRegex = /^[a-zA-Z\s.-]+$/;
 const exposureRegex = /^[a-zA-Z\s-]+$/;
@@ -299,5 +313,4 @@ addPlantForm.addEventListener("submit", (event) => {
 
     getSpecies(allPlants);
     displayPlants(allPlants);
-
 });
