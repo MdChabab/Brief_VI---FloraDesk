@@ -5,7 +5,7 @@ const plantsList = document.getElementById("plants-list");
 const resultsCount = document.getElementById("results-count");
 
 const refrencesCount = document.getElementById("refrences-count");
-const availableUnits = document.getElementById("availableUnits");
+const availableUnits = document.getElementById("available-units");
 const totalValue = document.getElementById("total-value");
 
 const plantSearch = document.getElementById("plant-search");
@@ -40,7 +40,7 @@ async function getPlants() {
         const obj = await data.json();
         allPlants = obj.plants;
         
-        displayAvailableUnits();
+        showAvailableUnits();
         inventoryValue();
         refrencesTot();
 
@@ -64,7 +64,7 @@ function refrencesTot() {
 }
 
 // Getting available units
-function displayAvailableUnits() {
+function showAvailableUnits() {
     let totUnits = 0;
     allPlants.forEach((plant) => {
         totUnits += plant.quantity; 
@@ -139,10 +139,10 @@ function displayPlants(plants) {
                             <hr class="bg-white-200">
 
                             <div class="my-2 flex justify-between items-center gap-2">
-                                <button class="hover:text-red-500 cursor-pointer rounded-lg w-[50%] h-[30px] ms-2 font-bold">
+                                <button class="delete-btn hover:text-red-500 cursor-pointer rounded-lg w-[50%] h-[30px] ms-2 font-bold" data-id="${plant.id}">
                                     Delete
                                 </button>
-                                <button class="hover:text-cyan-500 cursor-pointer transition rounded-lg w-[50%] h-[30px] me-2 font-bold">
+                                <button class="edit-btn hover:text-cyan-500 cursor-pointer transition rounded-lg w-[50%] h-[30px] me-2 font-bold" data-id="${plant.id}">
                                     Edit
                                 </button>
                             </div>
@@ -150,7 +150,7 @@ function displayPlants(plants) {
                         </article>`;
 
         plantsList.append(element);
-        resultsCount.textContent = `${plants.length}`;
+        resultsCount.textContent = plants.length;
     });
 }
 
@@ -314,3 +314,33 @@ addPlantForm.addEventListener("submit", (event) => {
     getSpecies(allPlants);
     displayPlants(allPlants);
 });
+
+//------------------ deletion ----------------------- 
+
+function deleteCard(cardId) {
+    allPlants = allPlants.filter(plant => plant.id !== cardId)
+    displayPlants(allPlants);
+    refrencesTot();
+    showAvailableUnits();
+    inventoryValue();
+}
+
+plantsList.addEventListener("click", (event) => {
+
+    const btn = event.target.closest(".delete-btn, .edit-btn");
+    if (!btn) return;
+
+    const cardId = btn.dataset.id;
+
+    if (btn.classList.contains("delete-btn")) {
+        deleteCard(cardId);
+    } else if (btn.classList.contains("edit-btn")) {
+        editCard(cardId);
+    }
+    
+})
+
+
+
+
+
