@@ -30,6 +30,19 @@ const plantWateringInput = document.getElementById("plant-watering");
 const plantPriceInput = document.getElementById("plant-price");
 const plantQuantityInput = document.getElementById("plant-quantity");
 
+
+// weather elements
+const weatherCityInput = document.getElementById("weather-city");
+const weatherCityName = document.getElementById("weather-city-name");
+const weatherCountry = document.getElementById("weather-country");
+const weatherStatus = document.getElementById("weather-status");
+const weatherContent = document.getElementById("weather-content");
+const weatherTemp = document.getElementById("weather-temp");
+const weatherAdvice = document.getElementById("weather-advice");
+const weatherHumidity = document.getElementById("weather-humidity");
+const weatherWind = document.getElementById("weather-wind");
+const weatherPrecip = document.getElementById("weather-precip");
+
 let allPlants = [];
 
 //----------------------- displaying ---------------------------
@@ -433,18 +446,6 @@ async function getWeather(latitude, longitude) {
     const data = await response.json();
     return data.current;
 }
-
-// weather elements
-const weatherCityInput = document.getElementById("weather-city");
-const weatherCityName = document.getElementById("weather-city-name");
-const weatherCountry = document.getElementById("weather-country");
-const weatherStatus = document.getElementById("weather-status");
-const weatherContent = document.getElementById("weather-content");
-const weatherTemp = document.getElementById("weather-temp");
-const weatherAdvice = document.getElementById("weather-advice");
-const weatherHumidity = document.getElementById("weather-humidity");
-const weatherWind = document.getElementById("weather-wind");
-const weatherPrecip = document.getElementById("weather-precip");
 
 const HEAT_LIMIT = 35; // °C
 
