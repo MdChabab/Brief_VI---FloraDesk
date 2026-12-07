@@ -305,6 +305,9 @@ const scientificNameRegex = /^[a-zA-ZÀ-ÿ\s.-]+$/;
 const exposureRegex = /^[a-zA-ZÀ-ÿ\s'-]+$/;
 const categoryRegex = /^[a-zA-ZÀ-ÿ\s'-]+$/;
 const wateringRegex = /^[a-zA-ZÀ-ÿ\s'-]+$/;
+const priceRegex = /^\d+(\.\d{1,2})?$/;
+const quantityRegex = /^\d+$/;
+const imageRegex = /^(https?:\/\/[^\s"'<>]+)?$/;
 
 addPlantForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -343,6 +346,21 @@ addPlantForm.addEventListener("submit", (event) => {
     if (!wateringRegex.test(watering)) {
         alert("Please enter a valid watering.");
         return;
+    }
+
+    if (!priceRegex.test(plantPriceInput.value)) { 
+        alert("Please enter a valid price."); 
+        return;
+    }
+
+    if (!quantityRegex.test(plantQuantityInput.value)) { 
+        alert("Please enter a valid quantity."); 
+        return; 
+    }
+
+    if (!imageRegex.test(image)) { 
+        alert("Please enter a valid image URL."); 
+        return; 
     }
 
     // Validate numbers
