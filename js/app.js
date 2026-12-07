@@ -4,22 +4,27 @@ const message = document.getElementById("message");
 const plantsList = document.getElementById("plants-list");
 const resultsCount = document.getElementById("results-count");
 
+
 const refrencesCount = document.getElementById("refrences-count");
 const availableUnits = document.getElementById("available-units");
 const totalValue = document.getElementById("total-value");
+
 
 const plantSearch = document.getElementById("plant-search");
 const sortSelection = document.getElementById("sort");
 const speciesSelection = document.getElementById("species");
 const emptyState = document.getElementById("empty-state");
 
+
 const openAddForm = document.getElementById("open-add-form");
 const closeAddForm = document.getElementById("close-add-form");
 const cancelAddForm = document.getElementById("cancel-add-form");
 
+
 const addPlantPanel = document.getElementById("add-plant-panel");
 const addPlantOverlay = document.getElementById("add-plant-overlay");
 const addPlantForm = document.getElementById("add-plant-form");
+
 
 //form inputs
 const plantNameInput = document.getElementById("plant-name");
@@ -47,21 +52,31 @@ const weatherPrecip = document.getElementById("weather-precip");
 // plants inventory
 let allPlants = [];
 
+
 //----------------------- displaying ---------------------------
+
 
 getPlants();
 
 // fetching data from {plants.json}
 async function getPlants() {
+
     try {
-        const response = await fetch("./data/plants.json");
 
-        if (!response.ok) {
-            throw new Error("Could not load plants.json");
+        const saved = localStorage.getItem("plants");
+
+        if (saved) {
+            allPlants = JSON.parse(saved);
+        } else {
+            const response = await fetch("./data/plants.json");
+
+            if (!response.ok) {
+                throw new Error("Could not load plants.json");
+            }
+
+            const obj = await response.json();
+            allPlants = obj.plants;
         }
-
-        const obj = await response.json();
-        allPlants = obj.plants;
 
         showAvailableUnits();
         inventoryValue();
@@ -76,24 +91,29 @@ async function getPlants() {
     }
 }
 
-// Getting total references
+// saving to localstorage
+function savePlants() {
+    localStorage.setItem("plants", JSON.stringify(allPlants));
+}
+
+// getting total references
 function refrencesTot() {
     refrencesCount.textContent = allPlants.length.toLocaleString();
 }
 
-// Getting available units
+// getting available units
 function showAvailableUnits() {
     const totUnits = allPlants.reduce((total, plant) => total + plant.quantity, 0);
     availableUnits.textContent = totUnits.toLocaleString();
 }
 
-// Getting total inventory value
+// getting total inventory value
 function inventoryValue() {
     const total = allPlants.reduce((sum, plant) => sum + plant.price * plant.quantity, 0);
     totalValue.innerText = `${total.toLocaleString()} DH`;
 }
 
-//Getting species for filtering
+// getting species for filtering
 function getSpecies(plants) {
     speciesSelection.innerHTML = '<option value="">All species</option>';
     let speciesChecker = [];
@@ -114,7 +134,7 @@ function getSpecies(plants) {
 // displaying available plants as list items
 function displayPlants(plants) {
     plantsList.innerHTML = "";
-    resultsCount.textContent = plants.length;
+    resultsCount.textContent = `Available plants: ${plants.length}`;
 
     if (plants.length === 0) {
         emptyState.textContent = allPlants.length === 0
@@ -179,11 +199,13 @@ function displayPlants(plants) {
                         </article>`;
 
         plantsList.append(element);
-        resultsCount.textContent = plants.length;
+        resultsCount.textContent = `Available Plants: ${plants.length}`;
     });
 }
 
+
 //----------------------- filtering ---------------------------
+
 
 function searchPlants(plants) {
     let searchedPlants = plants.filter((plant) => {
@@ -254,7 +276,9 @@ plantSearch.addEventListener("input", updatePlants);
 speciesSelection.addEventListener("change", updatePlants);
 sortSelection.addEventListener("change", updatePlants);
 
+
 //----------------- addition -------------------------
+
 
 let editingPlantId = false;
 
@@ -353,6 +377,8 @@ addPlantForm.addEventListener("submit", (event) => {
         allPlants.unshift(newPlant);
     }
 
+    savePlants();
+
     // Refresh inventory
     addPlantForm.reset();
     closeForm();
@@ -363,7 +389,9 @@ addPlantForm.addEventListener("submit", (event) => {
     updatePlants();
 });
 
+
 //------------------ deletion -----------------------
+
 
 function deleteCard(cardId) {
     const plant = allPlants.find(plant => plant.id === cardId);
@@ -371,6 +399,8 @@ function deleteCard(cardId) {
     if (!confirmed) return;
 
     allPlants = allPlants.filter((plant) => plant.id !== cardId);
+
+    savePlants();
     displayPlants(allPlants);
     refrencesTot();
     showAvailableUnits();
@@ -390,7 +420,9 @@ plantsList.addEventListener("click", (event) => {
     }
 });
 
+
 //--------------- editing -----------------------
+
 
 function editCard(cardId) {
     editingPlantId = cardId; // <-- ADD THIS HERE
@@ -411,12 +443,13 @@ function editCard(cardId) {
 
 //----------------------- weather ---------------------------
 
-const GEO_URL = "https://geocoding-api.open-meteo.com/v1/search";
-const WEATHER_URL = "https://api.open-meteo.com/v1/forecast";
+
+const geoURL = "https://geocoding-api.open-meteo.com/v1/search";
+const weatherURL = "https://api.open-meteo.com/v1/forecast";
 
 // city name -> { ..., latitude, longitude, ... }
 async function getCoordinates(city) {
-    const response = await fetch(`${GEO_URL}?name=${encodeURIComponent(city)}&count=1`);
+    const response = await fetch(`${geoURL}?name=${encodeURIComponent(city)}&count=1`);
 
     if (!response.ok) {
         throw new Error("Weather service unavailable. Try again later.");
@@ -434,7 +467,7 @@ async function getCoordinates(city) {
 // coordinates -> current weather { temperature_2m, wind_speed_10m, ... }
 async function getWeather(latitude, longitude) {
     const response = await fetch(
-        `${WEATHER_URL}?latitude=${latitude}&longitude=${longitude}` +
+        `${weatherURL}?latitude=${latitude}&longitude=${longitude}` +
         `&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation`
     );
 
@@ -446,14 +479,12 @@ async function getWeather(latitude, longitude) {
     return data.current;
 }
 
-const HEAT_LIMIT = 35;
-
 // numbers -> advice text
 function getAdvice(temperature, precipitation) {
     if (precipitation > 0) {
         return "Risk of rain: reduce outdoor watering.";
     }
-    if (temperature >= HEAT_LIMIT) {
+    if (temperature >= 35) {
         return "Strong heat: watch plant hydration.";
     }
     return "Normal conditions: keep your usual watering.";
@@ -491,6 +522,7 @@ function renderWeather(place, current) {
 // the orchestrator
 async function loadWeather(city) {
     showWeatherLoading();
+    localStorage.setItem("weatherCity", city);
 
     try {
         const place = await getCoordinates(city);
@@ -512,4 +544,4 @@ weatherCityInput.addEventListener("change", () => {
     loadWeather(city);
 });
 
-loadWeather("Youssoufia");
+loadWeather(localStorage.getItem("weatherCity") || "Youssoufia");;

@@ -61,7 +61,7 @@
             <!-- Weather -->
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 <!-- card -->
-                <article id="weather" class="rounded-2xl bg-[#141d18] p-5 text-white shadow-sm xl:col-span-2">
+                <article id="weather" class="rounded-2xl bg-[url('./assets/bg-1.jpg')] bg-cover bg-center p-5 text-white shadow-sm xl:col-span-2">
                     <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                         <div>
                             <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-[#c5d8c9]">
@@ -73,7 +73,9 @@
                                 <span id="weather-city-name">Youssoufia</span>
                             </h2>
 
-                            <p id="weather-country" class="mt-1 text-sm text-[#d5e2d8]">Morocco</p>
+                            <p id="weather-country" class="mt-1 text-sm text-[#d5e2d8]">
+                                Morocco
+                            </p>
                         </div>
 
                         <label class="w-full sm:w-48">
@@ -112,36 +114,36 @@
 
                 <!-- Refrences statistic -->
                 <article id="refrences"
-                    class="flex flex-col justify-center items-center rounded-2xl border border-[#dce5dc] bg-white p-5 shadow-sm">
-                    <p class="text-sm font-medium text-[#617166]">Total refrences</p>
+                    class="flex flex-col justify-center items-center rounded-2xl border border-[#dce5dc] bg-[url('./assets/bg-3.jpg')] bg-cover bg-center text-[#23442f] p-5 shadow-sm">
+                    <p class="text-sm font-medium">Total refrences</p>
 
-                    <p id="refrences-count" class="mt-3 text-3xl font-bold tracking-tight text-[#23442f]"></p>
+                    <p id="refrences-count" class="mt-3 text-3xl font-bold tracking-tight"></p>
 
-                    <p class="mt-2 text-xs text-[#78877d]">
+                    <p class="mt-2 text-xs">
                         Different refrences in your catalog
                     </p>
                 </article>
 
                 <!-- Units statistic -->
                 <article id="units-tracker"
-                    class="flex flex-col justify-center items-center rounded-2xl border border-[#dce5dc] bg-white p-5 shadow-sm">
-                    <p class="text-sm font-medium text-[#617166]">Available units</p>
+                    class="flex flex-col justify-center items-center rounded-2xl border border-[#dce5dc] bg-[url('./assets/bg-3.jpg')] bg-cover bg-center text-[#23442f] p-5 shadow-sm">
+                    <p class="text-sm font-medium">Available units</p>
 
-                    <p id="available-units" class="mt-3 text-3xl font-bold tracking-tight text-[#23442f]"></p>
+                    <p id="available-units" class="mt-3 text-3xl font-bold tracking-tight"></p>
 
-                    <p class="mt-2 text-xs text-[#78877d]">Total plants in stock</p>
+                    <p class="mt-2 text-xs">Total plants in stock</p>
                 </article>
 
                 <!-- Inventory value statistic -->
                 <article id="total-value-tracker"
-                    class="flex flex-col justify-center items-center rounded-2xl border border-[#dce5dc] bg-white p-5 shadow-sm xl:col-span-4">
-                    <p class="text-sm font-medium text-[#617166]">
+                    class="flex flex-col justify-center items-center rounded-2xl border border-[#dce5dc] bg-[url('./assets/bg-3.jpg')] bg-cover bg-center text-[#23442f] p-5 shadow-sm xl:col-span-4">
+                    <p class="text-sm font-medium">
                         Total inventory value
                     </p>
 
                     <p id="total-value" class="mt-3 text-3xl font-bold tracking-tight text-[#23442f]"></p>
 
-                    <p class="mt-2 text-xs text-[#78877d]">
+                    <p class="mt-2 text-xs">
                         Estimated value of your current inventory
                     </p>
                 </article>
@@ -149,7 +151,7 @@
         </section>
 
         <!-- catalog -->
-        <section id="plants-feltring" aria-labelledby="plants-filtering">
+        <section id="plants-feltring">
             <div class="mb-5">
                 <h2 id="filter-heading" class="text-2xl font-bold tracking-tight sm:text-3xl">
                     Filters
@@ -160,7 +162,7 @@
 
             <!-- Search, filter and sort area -->
             <div id="plant-tools" role="search" aria-label="Search and refine the plant catalog"
-                class="mb-6 rounded-2xl border border-[#dce5dc] bg-white p-4 shadow-sm sm:p-5">
+                class="mb-6 rounded-2xl border border-[#dce5dc] bg-white p-4 shadow-sm sm:p-5 bg-[url('./assets/bg-3.jpg')] bg-cover bg-center">
                 <div class="mb-4">
                     <h3 class="font-semibold text-[#23442f]">Find a plant</h3>
 
@@ -190,9 +192,7 @@
                         </label>
 
                         <select id="species" name="species"
-                            class="w-full rounded-lg border border-[#d5dfd5] bg-white px-3 py-2.5 text-sm text-[#1c2b21] outline-none transition focus:border-[#527d5e] focus:ring-2 focus:ring-[#527d5e]/20">
-
-                        </select>
+                            class="w-full rounded-lg border border-[#d5dfd5] bg-white px-3 py-2.5 text-sm text-[#1c2b21] outline-none transition focus:border-[#527d5e] focus:ring-2 focus:ring-[#527d5e]/20"></select>
                     </div>
 
                     <!-- Sorting -->
@@ -233,9 +233,8 @@
             </div>
 
             <div id="plants" class="mb-4 flex flex-wrap items-center justify-between gap-2">
-                <h3 id="message" class="font-semibold">Available plants</h3>
 
-                <p id="results-count" aria-live="polite" class="font-semibold"></p>
+                <p id="results-count" class="font-semibold"></p>
             </div>
 
             <!-- Plants list -->
@@ -327,7 +326,9 @@
     </aside>
 
     <footer class="border-t border-[#dce5dc] bg-white py-6 text-center text-sm text-[#617166]">
-        <p>FloraDesk &copy; 2026 · by <strong><i>Mohammed Chabab</i></strong></p>
+        <p>
+            FloraDesk &copy; 2026 · by <strong><i>Mohammed Chabab</i></strong>
+        </p>
     </footer>
 
     <script src="./js/app.js" defer></script>
