@@ -242,6 +242,9 @@
             <ul id="plants-list" class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
                 <!-- to be filled with plants.json data -->
             </ul>
+            <p id="empty-state"
+                class="hidden rounded-2xl border border-dashed border-[#9cb0a4] p-8 text-center text-sm font-medium">
+            </p>
         </section>
     </main>
 
@@ -287,13 +290,13 @@
 
             <div>
                 <label for="plant-category" class="mb-1 block text-sm font-medium">Category</label>
-                <input type="text" id="plant-watering" required placeholder="Fréquent, Modéré..."
+                <input type="text" id="plant-category" required placeholder="Flowers, Trees..."
                     class="w-full rounded-lg border p-3" />
             </div>
 
             <div>
                 <label for="plant-watering" class="mb-1 block text-sm font-medium">Watering</label>
-                <input type="text" id="plant-category" required placeholder="Flowers, Trees..."
+                <input type="text" id="plant-watering" required placeholder="Fréquent, Modéré..."
                     class="w-full rounded-lg border p-3" />
             </div>
 
@@ -322,6 +325,10 @@
             </div>
         </form>
     </aside>
+
+    <footer class="border-t border-[#dce5dc] bg-white py-6 text-center text-sm text-[#617166]">
+        <p>FloraDesk &copy; 2026 · by <strong><i>Mohammed Chabab</i></strong></p>
+    </footer>
 
     <script src="./js/app.js" defer></script>
 </body>

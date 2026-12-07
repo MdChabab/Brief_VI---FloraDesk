@@ -11,6 +11,7 @@ const totalValue = document.getElementById("total-value");
 const plantSearch = document.getElementById("plant-search");
 const sortSelection = document.getElementById("sort");
 const speciesSelection = document.getElementById("species");
+const emptyState = document.getElementById("empty-state");
 
 const openAddForm = document.getElementById("open-add-form");
 const closeAddForm = document.getElementById("close-add-form");
@@ -52,31 +53,25 @@ getPlants();
 // fetching data from {plants.json}
 async function getPlants() {
     try {
-        const data = await fetch("./data/plants.json");
+        const response = await fetch("./data/plants.json");
 
-        if (!data.ok) {
-            const problem = await data.json();
-            message.textContent = problem.message;
-            return;
+        if (!response.ok) {
+            throw new Error("Could not load plants.json");
         }
 
-        const obj = await data.json();
+        const obj = await response.json();
         allPlants = obj.plants;
 
         showAvailableUnits();
         inventoryValue();
         refrencesTot();
-
         getSpecies(allPlants);
-
         displayPlants(allPlants);
+
     } catch (error) {
-        if (allPlants.length == 0) {
-            message.textContent = "No plants in you inventory.";
-        } else {
-            message.textContent = "Unable to get the plants Inventory.";
-            console.error(error);
-        }
+        console.error(error);
+        emptyState.textContent = "Unable to load the plant inventory. Please try again later.";
+        emptyState.classList.remove("hidden");
     }
 }
 
@@ -87,21 +82,13 @@ function refrencesTot() {
 
 // Getting available units
 function showAvailableUnits() {
-    let totUnits = 0;
-    allPlants.forEach((plant) => {
-        totUnits += plant.quantity;
-    });
-
+    const totUnits = allPlants.reduce((total, plant) => total + plant.quantity, 0);
     availableUnits.textContent = totUnits.toLocaleString();
 }
 
 // Getting total inventory value
 function inventoryValue() {
-    let total = 0;
-    allPlants.forEach((plant) => {
-        total += plant.price * plant.quantity;
-    });
-
+    const total = allPlants.reduce((sum, plant) => sum + plant.price * plant.quantity, 0);
     totalValue.innerText = `${total.toLocaleString()} DH`;
 }
 
@@ -126,6 +113,17 @@ function getSpecies(plants) {
 // displaying available plants as list items
 function displayPlants(plants) {
     plantsList.innerHTML = "";
+    resultsCount.textContent = plants.length;
+
+    if (plants.length === 0) {
+        emptyState.textContent = allPlants.length === 0
+            ? "Your inventory is empty. Add your first plant."
+            : "No plant matches your search.";
+        emptyState.classList.remove("hidden");
+        return;
+    }
+
+    emptyState.classList.add("hidden");
 
     plants.forEach((plant) => {
 
