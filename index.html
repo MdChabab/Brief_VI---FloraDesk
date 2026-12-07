@@ -70,12 +70,10 @@
 
                             <h2 id="weather-heading" class="flex items-center gap-2 text-xl font-bold">
                                 <ion-icon name="location-outline" aria-hidden="true"></ion-icon>
-                                Youssoufia
+                                <span id="weather-city-name">Youssoufia</span>
                             </h2>
 
-                            <p class="mt-1 text-sm text-[#d5e2d8]">
-                                Partly cloudy · Morocco
-                            </p>
+                            <p id="weather-country" class="mt-1 text-sm text-[#d5e2d8]">Morocco</p>
                         </div>
 
                         <label class="w-full sm:w-48">
@@ -86,34 +84,30 @@
                         </label>
                     </div>
 
-                    <div class="my-6 flex items-center justify-between">
-                        <div>
-                            <p class="text-5xl font-bold tracking-tight">19°C</p>
+                    <!--status line-->
+                    <p id="weather-status" role="status" aria-live="polite" class="mt-4 text-sm"></p>
 
-                            <p class="mt-2 text-sm text-[#d5e2d8]">High: 22° / Low: 11°</p>
+                    <div id="weather-content">
+                        <div class="my-6">
+                            <p id="weather-temp" class="text-5xl font-bold tracking-tight"></p>
+                            <p id="weather-advice" class="mt-2 text-sm text-[#d5e2d8]"></p>
                         </div>
 
-                        <ion-icon name="partly-sunny-outline" aria-hidden="true" class="text-6xl text-amber-300">
-                        </ion-icon>
+                        <dl class="grid grid-cols-3 gap-2 rounded-xl bg-black/15 p-3 text-center">
+                            <div>
+                                <dt class="text-xs text-[#c5d8c9]">Humidity</dt>
+                                <dd id="weather-humidity" class="mt-1 font-semibold"></dd>
+                            </div>
+                            <div>
+                                <dt class="text-xs text-[#c5d8c9]">Wind</dt>
+                                <dd id="weather-wind" class="mt-1 font-semibold"></dd>
+                            </div>
+                            <div>
+                                <dt class="text-xs text-[#c5d8c9]">Precipitation</dt>
+                                <dd id="weather-precip" class="mt-1 font-semibold"></dd>
+                            </div>
+                        </dl>
                     </div>
-
-                    <!-- Weather details -->
-                    <dl class="grid grid-cols-3 gap-2 rounded-xl bg-black/15 p-3 text-center">
-                        <div>
-                            <dt class="text-xs text-[#c5d8c9]">Humidity</dt>
-                            <dd class="mt-1 font-semibold">62%</dd>
-                        </div>
-
-                        <div>
-                            <dt class="text-xs text-[#c5d8c9]">Wind</dt>
-                            <dd class="mt-1 font-semibold">14 km/h</dd>
-                        </div>
-
-                        <div>
-                            <dt class="text-xs text-[#c5d8c9]">Precipitation</dt>
-                            <dd class="mt-1 font-semibold">10%</dd>
-                        </div>
-                    </dl>
                 </article>
 
                 <!-- Refrences statistic -->
@@ -197,7 +191,7 @@
 
                         <select id="species" name="species"
                             class="w-full rounded-lg border border-[#d5dfd5] bg-white px-3 py-2.5 text-sm text-[#1c2b21] outline-none transition focus:border-[#527d5e] focus:ring-2 focus:ring-[#527d5e]/20">
-                            <option value="">All species</option>
+
                         </select>
                     </div>
 
@@ -287,12 +281,18 @@
 
             <div>
                 <label for="plant-exposition" class="mb-1 block text-sm font-medium">Exposure</label>
-                <input type="text" id="plant-exposition" required placeholder="Full sun, partial shade..."
+                <input type="text" id="plant-exposition" required placeholder="Plein soleil, Mi-ombre..."
                     class="w-full rounded-lg border p-3" />
             </div>
 
             <div>
                 <label for="plant-category" class="mb-1 block text-sm font-medium">Category</label>
+                <input type="text" id="plant-watering" required placeholder="Fréquent, Modéré..."
+                    class="w-full rounded-lg border p-3" />
+            </div>
+
+            <div>
+                <label for="plant-watering" class="mb-1 block text-sm font-medium">Watering</label>
                 <input type="text" id="plant-category" required placeholder="Flowers, Trees..."
                     class="w-full rounded-lg border p-3" />
             </div>
@@ -315,7 +315,8 @@
                     Cancel
                 </button>
 
-                <button type="submit" class="flex-1 rounded-lg bg-[#23442f] px-4 py-3 font-medium text-white cursor-pointer">
+                <button type="submit"
+                    class="flex-1 rounded-lg bg-[#23442f] px-4 py-3 font-medium text-white cursor-pointer">
                     Submit
                 </button>
             </div>

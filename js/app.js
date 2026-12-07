@@ -9,7 +9,7 @@ const availableUnits = document.getElementById("available-units");
 const totalValue = document.getElementById("total-value");
 
 const plantSearch = document.getElementById("plant-search");
-const sortSelection  = document.getElementById("sort");
+const sortSelection = document.getElementById("sort");
 const speciesSelection = document.getElementById("species");
 
 const openAddForm = document.getElementById("open-add-form");
@@ -19,6 +19,16 @@ const cancelAddForm = document.getElementById("cancel-add-form");
 const addPlantPanel = document.getElementById("add-plant-panel");
 const addPlantOverlay = document.getElementById("add-plant-overlay");
 const addPlantForm = document.getElementById("add-plant-form");
+
+//form inputs
+const plantNameInput = document.getElementById("plant-name");
+const scientificNameInput = document.getElementById("scientific-name");
+const plantImageInput = document.getElementById("plant-image");
+const plantExpositionInput = document.getElementById("plant-exposition");
+const plantCategoryInput = document.getElementById("plant-category");
+const plantWateringInput = document.getElementById("plant-watering");
+const plantPriceInput = document.getElementById("plant-price");
+const plantQuantityInput = document.getElementById("plant-quantity");
 
 let allPlants = [];
 
@@ -39,7 +49,7 @@ async function getPlants() {
 
         const obj = await data.json();
         allPlants = obj.plants;
-        
+
         showAvailableUnits();
         inventoryValue();
         refrencesTot();
@@ -47,7 +57,6 @@ async function getPlants() {
         getSpecies(allPlants);
 
         displayPlants(allPlants);
-
     } catch (error) {
         if (allPlants.length == 0) {
             message.textContent = "No plants in you inventory.";
@@ -67,7 +76,7 @@ function refrencesTot() {
 function showAvailableUnits() {
     let totUnits = 0;
     allPlants.forEach((plant) => {
-        totUnits += plant.quantity; 
+        totUnits += plant.quantity;
     });
 
     availableUnits.textContent = totUnits.toLocaleString();
@@ -76,15 +85,16 @@ function showAvailableUnits() {
 // Getting total inventory value
 function inventoryValue() {
     let total = 0;
-    allPlants.forEach(plant => {
+    allPlants.forEach((plant) => {
         total += plant.price * plant.quantity;
-    })
+    });
 
     totalValue.innerText = `${total.toLocaleString()} DH`;
 }
 
 //Getting species for filtering
 function getSpecies(plants) {
+    speciesSelection.innerHTML = '<option value="">All species</option>';
     let speciesChecker = [];
 
     plants.forEach((plant) => {
@@ -92,8 +102,8 @@ function getSpecies(plants) {
             speciesChecker.push(plant.category);
 
             const speciesOption = document.createElement("option");
-            speciesOption.innerText = plant.category
-            speciesOption.setAttribute("value", plant.category)
+            speciesOption.innerText = plant.category;
+            speciesOption.setAttribute("value", plant.category);
 
             speciesSelection.append(speciesOption);
         }
@@ -105,11 +115,18 @@ function displayPlants(plants) {
     plantsList.innerHTML = "";
 
     plants.forEach((plant) => {
+
+        const critical = plant.quantity <= 5;
+        const criticalAlert = critical
+            ? `<span class="absolute top-3 right-3 rounded-lg bg-gray-300 px-3 py-1 text-xs font-bold text-red-800 shadow-md">Critical Stock</span>`
+            : "";
+
         let element = document.createElement("li");
+
         element.innerHTML = `
                         <article
-                            class="flex h-full flex-col overflow-hidden rounded-2xl bg-[#141d18] border border-[#24332a] shadow-md shadow-black/40 transition duration-200 hover:-translate-y-1 hover:border-[#364d3f] hover:shadow-xl hover:shadow-black/60">
-                            
+                            class="relative flex h-full flex-col overflow-hidden rounded-2xl bg-[#141d18] border border-[#24332a] shadow-md shadow-black/40 transition duration-200 hover:-translate-y-1 hover:border-[#364d3f] hover:shadow-xl hover:shadow-black/60">
+                            ${criticalAlert}
                             <img src="${plant.image}" alt="Example plant" loading="lazy"
                                 class="aspect-[4/3] w-full object-cover" />
 
@@ -157,30 +174,32 @@ function displayPlants(plants) {
 //----------------------- filtering ---------------------------
 
 function searchPlants(plants) {
-
     let searchedPlants = plants.filter((plant) => {
-        return plant.name.toLowerCase().includes(plantSearch.value.toLowerCase()) ||
-               plant.scientificName.toLowerCase().includes(plantSearch.value.toLowerCase());
+        return (
+            plant.name.toLowerCase().includes(plantSearch.value.toLowerCase()) ||
+            plant.scientificName
+                .toLowerCase()
+                .includes(plantSearch.value.toLowerCase())
+        );
     });
 
     return searchedPlants;
 }
 
 function filterBySpecies(plants) {
-
-    let selectedPlants = plants.filter((plant) => {
-        return plant.category === speciesSelection.value || speciesSelection.value === "";
+    let selectedSpecies = plants.filter((plant) => {
+        return (
+            plant.category === speciesSelection.value || speciesSelection.value === ""
+        );
     });
 
-    return selectedPlants;
+    return selectedSpecies;
 }
 
 function sortPlants(plants) {
-
     let sortedPlants = [...plants];
 
     switch (sortSelection.value) {
-
         case "name-asc":
             sortedPlants.sort((a, b) => a.name.localeCompare(b.name));
             break;
@@ -210,7 +229,6 @@ function sortPlants(plants) {
 }
 
 function updatePlants() {
-
     let plants = searchPlants(allPlants);
 
     plants = filterBySpecies(plants);
@@ -226,6 +244,8 @@ sortSelection.addEventListener("change", updatePlants);
 
 //----------------- addition -------------------------
 
+let editingPlantId = false;
+
 function openForm() {
     addPlantPanel.classList.remove("translate-x-full");
     addPlantOverlay.classList.remove("hidden");
@@ -234,6 +254,8 @@ function openForm() {
 function closeForm() {
     addPlantPanel.classList.add("translate-x-full");
     addPlantOverlay.classList.add("hidden");
+    addPlantForm.reset();
+    editingPlantId = false;
 }
 
 openAddForm.addEventListener("click", openForm);
@@ -242,28 +264,28 @@ cancelAddForm.addEventListener("click", closeForm);
 addPlantOverlay.addEventListener("click", closeForm);
 
 // RegEx
-const nameRegex = /^[a-zA-Z\s'-]+$/;
-const scientificNameRegex = /^[a-zA-Z\s.-]+$/;
-const exposureRegex = /^[a-zA-Z\s-]+$/;
-const categoryRegex = /^[a-zA-Z\s-]+$/;
-
+const nameRegex = /^[a-zA-ZÀ-ÿ\s'-]+$/;
+const scientificNameRegex = /^[a-zA-ZÀ-ÿ\s.-]+$/;
+const exposureRegex = /^[a-zA-ZÀ-ÿ\s'-]+$/;
+const categoryRegex = /^[a-zA-ZÀ-ÿ\s'-]+$/;
+const wateringRegex = /^[a-zA-ZÀ-ÿ\s'-]+$/;
 
 addPlantForm.addEventListener("submit", (event) => {
-
     event.preventDefault();
 
-// Get input values
-    let name = document.getElementById("plant-name").value.trim();
-    let scientificName = document.getElementById("scientific-name").value.trim();
-    let image = document.getElementById("plant-image").value.trim();
-    let exposition = document.getElementById("plant-exposition").value.trim();
-    let category = document.getElementById("plant-category").value.trim();
-    let price = Number(document.getElementById("plant-price").value);
-    let quantity = Number(document.getElementById("plant-quantity").value);
+    // Get input values
+    let name = plantNameInput.value.trim();
+    let scientificName = scientificNameInput.value.trim();
+    let image = plantImageInput.value.trim();
+    let exposition = plantExpositionInput.value.trim();
+    let category = plantCategoryInput.value.trim();
+    let watering = plantWateringInput.value.trim();
+    let price = Number(plantPriceInput.value);
+    let quantity = Number(plantQuantityInput.value);
 
-// Validate inputs using Regex
+    // Validate inputs using Regex
     if (!nameRegex.test(name)) {
-        alert("Please enter a valid plant name.");
+        alert("Please enter a valid name.");
         return;
     }
 
@@ -282,43 +304,61 @@ addPlantForm.addEventListener("submit", (event) => {
         return;
     }
 
-// Validate numbers
-    if (price < 0 || !Number.isFinite(price)) {
-        alert("Please enter a valid price.");
+    if (!wateringRegex.test(watering)) {
+        alert("Please enter a valid watering.");
         return;
     }
 
-    if (!Number.isInteger(quantity) || quantity < 0) {
-        alert("Please enter a valid quantity.");
-        return;
+    // Validate numbers
+    if (editingPlantId !== false) {
+        // EDITING: Find the existing plant and overwrite it
+        let i = allPlants.findIndex((plant) => plant.id === editingPlantId);
+        allPlants[i] = {
+            id: editingPlantId,
+            name: name,
+            scientificName: scientificName,
+            image: image,
+            exposition: exposition,
+            category: category,
+            watering: watering,
+            price: price,
+            quantity: quantity,
+        };
+    } else {
+        // ADDING: Create a brand-new plant
+        let newPlant = {
+            id: crypto.randomUUID(),
+            name: name,
+            scientificName: scientificName,
+            image: image,
+            exposition: exposition,
+            category: category,
+            watering: watering,
+            price: price,
+            quantity: quantity,
+        };
+
+        allPlants.unshift(newPlant);
     }
 
-// Create the new plant
-    let newPlant = {
-        name: name,
-        scientificName: scientificName,
-        image: image,
-        exposition: exposition,
-        category: category,
-        price: price,
-        quantity: quantity
-    };
-
-// Add plant to inventory
-    allPlants.unshift(newPlant);
-
-// Refresh inventory
+    // Refresh inventory
     addPlantForm.reset();
     closeForm();
-
+    refrencesTot();
+    showAvailableUnits();
+    inventoryValue();
     getSpecies(allPlants);
-    displayPlants(allPlants);
+    updatePlants();
 });
 
-//------------------ deletion ----------------------- 
+//------------------ deletion -----------------------
 
 function deleteCard(cardId) {
-    allPlants = allPlants.filter(plant => plant.id !== cardId)
+    const plant = allPlants.find(plant => plant.id === cardId);
+    const confirmed = confirm(`Delete "${plant.name}" from the inventory?`);
+    if (!confirmed) return;
+
+    allPlants = allPlants.filter((plant) => plant.id !== cardId);
     displayPlants(allPlants);
     refrencesTot();
     showAvailableUnits();
@@ -326,7 +366,6 @@ function deleteCard(cardId) {
 }
 
 plantsList.addEventListener("click", (event) => {
-
     const btn = event.target.closest(".delete-btn, .edit-btn");
     if (!btn) return;
 
@@ -337,10 +376,140 @@ plantsList.addEventListener("click", (event) => {
     } else if (btn.classList.contains("edit-btn")) {
         editCard(cardId);
     }
-    
-})
+});
+
+//--------------- editing -----------------------
+
+function editCard(cardId) {
+    editingPlantId = cardId; // <-- ADD THIS HERE
+    openForm();
+
+    let selectedPlant = allPlants.find((plant) => plant.id === cardId);
+
+    plantNameInput.value = selectedPlant.name;
+    scientificNameInput.value = selectedPlant.scientificName;
+    plantImageInput.value = selectedPlant.image;
+    plantExpositionInput.value = selectedPlant.exposition;
+    plantCategoryInput.value = selectedPlant.category;
+    plantWateringInput.value = selectedPlant.watering;
+    plantPriceInput.value = selectedPlant.price;
+    plantQuantityInput.value = selectedPlant.quantity;
+}
 
 
+//----------------------- weather ---------------------------
 
+const GEO_URL = "https://geocoding-api.open-meteo.com/v1/search";
+const WEATHER_URL = "https://api.open-meteo.com/v1/forecast";
 
+// city name -> { ..., latitude, longitude, ... }
+async function getCoordinates(city) {
+    const response = await fetch(`${GEO_URL}?name=${encodeURIComponent(city)}&count=1`);
 
+    if (!response.ok) {
+        throw new Error("Weather service unavailable. Try again later.");
+    }
+
+    const data = await response.json();
+
+    if (!data.results || data.results.length === 0) {
+        throw new Error(`City "${city}" not found.`);
+    }
+
+    return data.results[0];
+}
+
+// coordinates -> current weather { temperature_2m, wind_speed_10m, ... }
+async function getWeather(latitude, longitude) {
+    const response = await fetch(
+        `${WEATHER_URL}?latitude=${latitude}&longitude=${longitude}` +
+        `&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation`
+    );
+
+    if (!response.ok) {
+        throw new Error("Weather service unavailable. Try again later.");
+    }
+
+    const data = await response.json();
+    return data.current;
+}
+
+// weather elements
+const weatherCityInput = document.getElementById("weather-city");
+const weatherCityName = document.getElementById("weather-city-name");
+const weatherCountry = document.getElementById("weather-country");
+const weatherStatus = document.getElementById("weather-status");
+const weatherContent = document.getElementById("weather-content");
+const weatherTemp = document.getElementById("weather-temp");
+const weatherAdvice = document.getElementById("weather-advice");
+const weatherHumidity = document.getElementById("weather-humidity");
+const weatherWind = document.getElementById("weather-wind");
+const weatherPrecip = document.getElementById("weather-precip");
+
+const HEAT_LIMIT = 35; // °C
+
+// numbers -> advice text
+function getAdvice(temperature, precipitation) {
+    if (precipitation > 0) {
+        return "Risk of rain: reduce outdoor watering.";
+    }
+    if (temperature >= HEAT_LIMIT) {
+        return "Strong heat: watch plant hydration.";
+    }
+    return "Normal conditions: keep your usual watering.";
+}
+
+// interface states
+function showWeatherLoading() {
+    weatherContent.classList.add("hidden");
+    weatherStatus.classList.remove("text-red-300");
+    weatherStatus.innerHTML = `<span class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white align-middle"></span> Loading weather...`;
+}
+
+function showWeatherError(text) {
+    weatherContent.classList.add("hidden");
+    weatherStatus.classList.add("text-red-300");
+    weatherStatus.textContent = text;
+}
+
+function showWeatherContent() {
+    weatherStatus.textContent = "";
+    weatherContent.classList.remove("hidden");
+}
+
+// data -> DOM
+function renderWeather(place, current) {
+    weatherCityName.textContent = place.name;
+    weatherCountry.textContent = place.country || "";
+    weatherTemp.textContent = `${Math.round(current.temperature_2m)}°C`;
+    weatherHumidity.textContent = `${current.relative_humidity_2m}%`;
+    weatherWind.textContent = `${current.wind_speed_10m} km/h`;
+    weatherPrecip.textContent = `${current.precipitation} mm`;
+    weatherAdvice.textContent = getAdvice(current.temperature_2m, current.precipitation);
+}
+
+// the orchestrator
+async function loadWeather(city) {
+    showWeatherLoading();
+
+    try {
+        const place = await getCoordinates(city);
+        const current = await getWeather(place.latitude, place.longitude);
+        renderWeather(place, current);
+        showWeatherContent();
+    } catch (error) {
+        if (error instanceof TypeError) {
+            showWeatherError("Network error. Check your connection and try again.");
+        } else {
+            showWeatherError(error.message);
+        }
+    }
+}
+
+weatherCityInput.addEventListener("change", () => {
+    const city = weatherCityInput.value.trim();
+    if (city === "") return;
+    loadWeather(city);
+});
+
+loadWeather("Youssoufia");
