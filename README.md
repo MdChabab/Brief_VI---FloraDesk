@@ -66,16 +66,13 @@ Calculés en temps réel à partir de l'état courant des plantes :
 floradesk/
 ├── index.html
 ├── README.md
+├── .gitignore
+├── assests/
+    └── logo.png
 ├── data/
-│   └── plants.json
-├── css/
-│   └── styles.css
+    └── plants.json
 └── js/
-    ├── main.js
-    ├── state.js
-    ├── dom.js
-    ├── weather.js
-    └── validators.js
+    ├── app.js
 ```
 
 ---
@@ -90,13 +87,7 @@ Comme l'application charge un fichier JSON local (`data/plants.json`) via `fetch
    git clone <URL_DU_DEPOT>
    cd floradesk
    ```
-2. Ouvrir le dossier dans VS Code et lancer **Live Server** sur `index.html`.
-
-### Avec Python
-```bash
-python3 -m http.server 5500
-```
-Puis ouvrir `http://localhost:5500` dans le navigateur.
+2. Ouvrir le dossier dans VS Code et lancer **Live Preview** sur `index.html`.
 
 ### Avec Node.js (`serve`)
 ```bash
@@ -107,9 +98,7 @@ npx serve .
 
 ## Conventions Git & Workflow
 
-- Créer une branche par tâche/fonctionnalité (`feat/crud-plants`, `feat/weather-widget`, `fix/stock-kpi`).
+- Créer une branche par tâche/fonctionnalité (`FLR-1-/dashboard-kpis`, `FLR-2-kpis-weather`, ...).
 - Utiliser des messages de commit conventionnels :
-  - `feat: add critical stock badge when quantity <= 5`
-  - `fix: handle missing city error in Open-Meteo fetch`
-  - `style: make plant cards grid responsive on mobile`
-  - `refactor: extract KPI calculation helpers`
+  - `add critical stock badge when quantity <= 5`
+  - `handle missing city error in Open-Meteo fetch`
