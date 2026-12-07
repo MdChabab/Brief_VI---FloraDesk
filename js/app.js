@@ -44,6 +44,7 @@ const weatherHumidity = document.getElementById("weather-humidity");
 const weatherWind = document.getElementById("weather-wind");
 const weatherPrecip = document.getElementById("weather-precip");
 
+// plants inventory
 let allPlants = [];
 
 //----------------------- displaying ---------------------------
@@ -445,7 +446,7 @@ async function getWeather(latitude, longitude) {
     return data.current;
 }
 
-const HEAT_LIMIT = 35; // °C
+const HEAT_LIMIT = 35;
 
 // numbers -> advice text
 function getAdvice(temperature, precipitation) {
