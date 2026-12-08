@@ -1,32 +1,30 @@
 // alert("I'm working");
 
-const message = document.getElementById("message");
+// messages
 const plantsList = document.getElementById("plants-list");
 const resultsCount = document.getElementById("results-count");
 
-
+// kpis
 const refrencesCount = document.getElementById("refrences-count");
 const availableUnits = document.getElementById("available-units");
 const totalValue = document.getElementById("total-value");
 
-
+// filters
 const plantSearch = document.getElementById("plant-search");
 const sortSelection = document.getElementById("sort");
 const speciesSelection = document.getElementById("species");
 const emptyState = document.getElementById("empty-state");
 
-
+// aside panel
 const openAddForm = document.getElementById("open-add-form");
 const closeAddForm = document.getElementById("close-add-form");
 const cancelAddForm = document.getElementById("cancel-add-form");
-
-
 const addPlantPanel = document.getElementById("add-plant-panel");
 const addPlantOverlay = document.getElementById("add-plant-overlay");
 const addPlantForm = document.getElementById("add-plant-form");
 
 
-//form inputs
+// form inputs
 const plantNameInput = document.getElementById("plant-name");
 const scientificNameInput = document.getElementById("scientific-name");
 const plantImageInput = document.getElementById("plant-image");
