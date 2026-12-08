@@ -419,10 +419,10 @@ function deleteCard(cardId) {
     allPlants = allPlants.filter((plant) => plant.id !== cardId);
 
     savePlants();
-    displayPlants(allPlants);
     refrencesTot();
     showAvailableUnits();
     inventoryValue();
+    updatePlants();
 }
 
 plantsList.addEventListener("click", (event) => {
