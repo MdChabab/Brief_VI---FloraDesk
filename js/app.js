@@ -142,7 +142,7 @@ function displayPlants(plants) {
         return;
     }
 
-    emptyState.classList.add("hidden");
+    // emptyState.classList.add("hidden");
 
     plants.forEach((plant) => {
 
